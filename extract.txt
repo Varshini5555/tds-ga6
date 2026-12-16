@@ -1,1 +1,7 @@
-Extracted exact revenue values from interactive chart data structures / image tooltips via Gemini 2.5 Flash.
+import json, re, base64
+
+with open('exam/page.html') as f:
+    html = f.read()
+
+match = re.search(r'const \{type,points\}=\s*(\{.*?\});\n', html)
+d = json.loads(match.group(1))
