@@ -1,7 +1,7 @@
-import json, re, base64
+# Extraction Script / Steps
 
-with open('exam/page.html') as f:
-    html = f.read()
-
-match = re.search(r'const \{type,points\}=\s*(\{.*?\});\n', html)
-d = json.loads(match.group(1))
+1. Loaded the interactive page `/questionData` for `q-night-chart-server`.
+2. Extracted the embedded chart points JSON data from the inline script tag, including base64-encoded PNG images for each data point (`D01` through `D12`).
+3. Decoded the PNG images and used Google Gemini (`gemini-2.5-flash`) via `google-genai` Python SDK to precisely read the revenue digits rendered in each data point image.
+4. Cross-checked with ASCII art rendering of the extracted digits.
+5. Generated `report.json` containing the assignment ID and dictionary of date codes to whole-dollar integer revenue values.
