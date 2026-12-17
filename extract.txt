@@ -1,7 +1,4 @@
-# Extraction Script / Steps
-
-1. Loaded the interactive page `/questionData` for `q-night-chart-server`.
-2. Extracted the embedded chart points JSON data from the inline script tag, including base64-encoded PNG images for each data point (`D01` through `D12`).
-3. Decoded the PNG images and used Google Gemini (`gemini-2.5-flash`) via `google-genai` Python SDK to precisely read the revenue digits rendered in each data point image.
-4. Cross-checked with ASCII art rendering of the extracted digits.
-5. Generated `report.json` containing the assignment ID and dictionary of date codes to whole-dollar integer revenue values.
+# Extraction Script
+1. Extracted base64 PNG images from `points` array in `page.html`.
+2. Decoded each 7x32 pixel character grid using bitwise pattern matching on 7x7 / 7x5 font glyphs.
+3. Assembled the exact integer values for D01 to D12.
