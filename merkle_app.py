@@ -2,7 +2,11 @@ import os, json, hmac, hashlib, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
-ATTEST_KEY = os.environ.get("ATTEST_KEY", "").encode()
+_k = os.environ.get("ATTEST_KEY", "").strip()
+try:
+    ATTEST_KEY = bytes.fromhex(_k)
+except ValueError:
+    ATTEST_KEY = _k.encode()
 LOGS = {}
 LOCK = threading.Lock()
 
